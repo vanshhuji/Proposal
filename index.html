@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You Simran Baby 💗💍</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    width: 60;
+    height: 60;
+    background-image: url(IMG_20260214_054918.jpg);
+    background-size: contain;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.066);
+    backdrop-filter: blur(18px);
+    margin: 40px 20px;
+    padding: 50px 25px;
+    border-radius: 25px;
+    border: 2px solid rgb(255, 217, 0);
+    box-shadow: 0 0 40px rgba(255,215,0,0.4);
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: gold;
+}
+
+h2 {
+    font-weight: normal;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 35px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: gold;
+    color: #1a0026;
+    font-weight: bold;
+    transition: 0.5s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: gold;
+    font-size: 18px;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="I Think They Call This Love Ringtone Download - MobCup.Com.Co.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+
+    <!-- Password -->
+    <div id="login">
+        <h1>Secret Invitation 😶</h1>
+        <p>Exclusively for MY Cutie Simran 😋💋</p>
+        <input type="password" id="password" placeholder="Enter Secret Code">
+        <br>
+        <button onclick="unlock()">Open Invitation</button>
+    </div>
+
+  
+    <div id="invite" class="hidden">
+        <h1>Simran Baby 💗</h1>
+
+        <h2>
+            I really really Love you soo much💗😚<br><br>
+            I'm really proud of you baby<br>
+            And i just want you to know how much I love you,<br>
+            you are my heart,my happiness,and my love Forever.
+        </h2>
+
+        <h2 style="margin-top:30px;">
+            Will you mine forever? 💍<br>
+            And let me spend my life making you smile?😁
+        </h2>
+
+        <p id="tease" style="margin-top:15px; color:gold;"></p>
+
+        <button id="yesBtn"
+            onmouseover="moveYesButton()"
+            ontouchstart="moveYesButton()"
+            onclick="acceptProposal()">
+            Yes, Forever ❤️
+        </button>
+
+        <button id="noBtn" onclick="fadeNoButton()">
+            No 😏
+        </button>
+    </div>
+
+  
+    <div id="final" class="hidden">
+        <h1>Thankyou Baby For Saying yes✨</h1>
+        <h2>Don't Worry, I'll Come soon and tell you Everything face to face ❤🤭</h2>
+    </div>
+
+</div>
+
+<script>
+
+var yesBtn;
+var noBtn;
+var moveCount = 0;
+var maxMoves = 14;
+
+window.onload = function() {
+    yesBtn = document.getElementById("yesBtn");
+    noBtn = document.getElementById("noBtn");
+};
+
+
+function unlock() {
+    var pass = document.getElementById("password").value;
+
+    if(pass === "simraniya") {  
+        document.getElementById("login").style.display = "none";
+        document.getElementById("invite").style.display = "block";
+        document.getElementById("bgMusic").play();
+        createHearts();
+    } else {
+        alert("Try again! Baby 😂💗 ");
+    }
+}
+
+
+function moveYesButton() {
+
+    if(moveCount < maxMoves) {
+
+        var x = Math.random() * (window.innerWidth - 160);
+        var y = Math.random() * (window.innerHeight - 100);
+
+        yesBtn.style.position = "absolute";
+        yesBtn.style.left = x + "px";
+        yesBtn.style.top = y + "px";
+
+        moveCount++;
+
+        document.getElementById("tease").innerHTML =
+        "You can’t escape destiny 😌💍";
+    }
+}
+
+
+function fadeNoButton() {
+    let opacity = parseFloat(window.getComputedStyle(noBtn).opacity);
+    if(opacity > 0) {
+        noBtn.style.opacity = (opacity - 0.2).toString();
+        noBtn.style.transition = "opacity 0.8s";
+    }
+}
+
+
+function acceptProposal() {
+    document.getElementById("invite").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+
+/* Floating Hearts */
+function createHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 8000);
+    }, 400);
+}
+
+</script>
+
+</body>
+</html>
